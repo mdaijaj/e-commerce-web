@@ -1,5 +1,5 @@
 const express = require("express");
-const { login, signup,profile  } = require("../controller/auth");
+const { login, signup  } = require("../controller/auth");
 const { getProducts, getProductById, addProduct, addMultipleProducts } = require("../controller/product");
 const { addToCart, getCart, syncLocalCartToDB } = require("../controller/cart");
 const { checkout, getOrders } = require("../controller/order");
@@ -11,7 +11,7 @@ const router = express.Router();
 //users
 router.post("/signup", signup);
 router.post("/login", login);
-router.get("/profle/:id", profile);
+// router.get("/profle/:id", profile);
 // router.put("/update_profle/:id", updateProfile);
 
 

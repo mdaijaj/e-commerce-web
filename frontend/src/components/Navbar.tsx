@@ -48,6 +48,11 @@ const Navbar: React.FC = () => {
       }}
     >
       <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
+        <Avatar
+          alt="ZIMOZI Logo"
+          src="https://mail.google.com/mail/u/1?ui=2&ik=6b0f093f72&attid=0.1&permmsgid=msg-f:1825191845497927117&th=195462502dd7f5cd&view=fimg&fur=ip&permmsgid=msg-f:1825191845497927117&sz=s0-l75-ft&attbid=ANGjdJ_Ua4_hOgTwXetZVAbX225rIh-rlcNXmpc5HrMecheX3KmRKrHb52LxrC36Q1CsA_n5H1D03AcSGOY4NL30EvQ8IuQrphzK4kwh6z5JkSIlzo22eYfY7WEwcOk&disp=emb&zw"
+          sx={{ width: 50, height: 50, mr: 1 }}
+        />
         <Box sx={{ display: "flex", alignItems: "center" }}>
           <Typography variant="h6" sx={{ fontWeight: "bold" }}>
             ZIMOZI Shopping
@@ -75,7 +80,6 @@ const Navbar: React.FC = () => {
             </Badge>
           </IconButton>
 
-          {/* Show User Info & Profile Dropdown when logged in */}
           {user ? (
             <>
               <IconButton color="inherit" onClick={handleMenuOpen}>
