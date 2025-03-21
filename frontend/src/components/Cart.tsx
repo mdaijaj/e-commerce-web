@@ -118,7 +118,7 @@ const handleDecrement = (item) => {
           ) : (
             <>
               <List sx={{ bgcolor: "white", borderRadius: 2, boxShadow: 2 }}>
-                {cart.map((item) => (
+                {cart?.map((item) => (
                   <div key={item.id}>
                    {console.log("item---", item)}                    
                     <ListItem
