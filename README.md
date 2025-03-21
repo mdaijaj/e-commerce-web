@@ -129,8 +129,5 @@ This is a minimal e-commerce web application where users can browse products, ad
 - **Context API/Redux/Zustand:** Scalable state management.
 
 ## Postman Collection
-[Download Postman Collection](#)
-
-## Live Demo
-[Live Demo Link](#)
+https://universal-meteor-844958.postman.co/workspace/New-Team-Workspace~51116acb-cbf4-46c2-bb05-3e10f289927c/collection/19976126-1c19e9ca-241e-4af3-a0a9-257bc307f4ea?action=share&creator=19976126&active-environment=19976126-0494818f-b43b-4fc8-8e44-ff6ea59840b1
 
