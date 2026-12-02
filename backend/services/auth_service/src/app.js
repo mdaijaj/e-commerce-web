@@ -1,13 +1,19 @@
 const express =require("express");
 
-const cors =
-  require("cors");
-
 const helmet =
-  require("helmet");
+require("helmet");
+
+const swaggerUi =
+require("swagger-ui-express");
+
+const openapiSpec =
+require("./openapi");
+
+const cors =
+require("cors");
 
 const cookieParser =
-  require("cookie-parser");
+require("cookie-parser");
 
 const env =
   require("./config/env");
@@ -24,9 +30,16 @@ const errorMiddleware =
 const app =
   express();
 
-app.use(
-  helmet()
-);
+const secureHelmet = helmet();
+const docsHelmet = helmet({ contentSecurityPolicy: false });
+
+app.use((req, res, next) => {
+  const middleware = req.path.startsWith("/api-docs")
+    ? docsHelmet
+    : secureHelmet;
+
+  middleware(req, res, next);
+});
 
 app.use(
   cors({
@@ -62,6 +75,16 @@ app.get(
       status: "UP"
     });
   }
+);
+
+app.get("/api-docs.json", (req, res) => {
+  res.json(openapiSpec);
+});
+
+app.use(
+  "/api-docs",
+  swaggerUi.serve,
+  swaggerUi.setup(openapiSpec)
 );
 
 app.use(

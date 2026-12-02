@@ -8,7 +8,7 @@ const router = express.Router();
 
 router.post(
   "/",
-  orderController.createOrder
+  orderController.createOrderDetails
 );
 
 

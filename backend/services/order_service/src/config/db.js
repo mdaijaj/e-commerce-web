@@ -1,20 +1,16 @@
+require("dotenv").config();
 const { PrismaClient } = require("@prisma/client");
+const { PrismaPg } = require("@prisma/adapter-pg");
 
-const prisma = new PrismaClient();
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL,
+});
 
-const connectDatabase = async () => {
-  try {
-    await prisma.$connect();
+const prisma = new PrismaClient({ adapter });
 
-    console.log("PostgreSQL connected");
-  } catch (error) {
-    console.error("PostgreSQL connection failed:", error);
-
-    process.exit(1);
-  }
+const connectDB = async () => {
+  await prisma.$connect();
+  console.log("Database connected");
 };
 
-module.exports = {
-  prisma,
-  connectDatabase
-};
+module.exports = { prisma, connectDB };

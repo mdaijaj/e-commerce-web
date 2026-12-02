@@ -1,6 +1,12 @@
-require("dotenv").config();
+const path = require("path");
+const dotenv = require("dotenv");
+  
+dotenv.config({
+  path: path.resolve(__dirname, "../../.env"),
+});
 
-console.log("tttt", process.env)
 module.exports = {
-  port: process.env.PORT || 4003
+  port: Number(process.env.PORT) || 4003,
+  nodeEnv: process.env.NODE_ENV || "development",
+  databaseUrl: process.env.DATABASE_URL
 };
